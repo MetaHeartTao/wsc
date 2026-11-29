@@ -6,7 +6,7 @@
 # Z:最大、X:执行、C:关闭、V:最小 4
 # 空格、回车、退格、Esc专用于浏览器、终端、文件、PDF。4
 # 上下左右按方向聚焦、1234管工作区、PageUp/Dn/Home/End管屏幕。12
-
+# `[shell] polkit_agent = true` > ~/.config/noctalia/config.toml
 
 # ==============================================================================
 #   VARIABLES
@@ -43,7 +43,7 @@ show_marks yes
 focus_wrapping force
 
 # Multiscreen
-workspace_auto_back_and_forth no
+workspace_auto_back_and_forth yes
 focus_follows_mouse no
 mouse_warping container
 
@@ -87,7 +87,12 @@ exec --no-startup-id noctalia
 #   DISPLAY CONFIGURATION
 # ==============================================================================
 
-output eDP-1 resolution 1920x1200@60Hz
+# 笔记本内屏在左（逻辑尺寸 1536x960）
+output eDP-1 resolution 3072x1920@120Hz scale 2 position 0 0
+
+# 外接显示器紧贴在右（底部对齐用 -120，顶部对齐改 0）
+output DP-3 resolution 1920x1080@100Hz scale 1 position 1536 -100
+
 
 # Workspace output assignment;; swaymsg -t get_outputs
 workspace 1 output DP-3 eDP-1
@@ -139,7 +144,7 @@ bindsym $moS+Control+q exec --no-startup-id $nsc session lock-and-suspend
 bindsym $mod+w exec --no-startup-id $nsc bar-toggle
 
 # Clear active notifications (preserve history)
-bindsym $moS+w exec --no-startup-id $nsc notification-clear-active
+bindsym $moS+w exec --no-startup-id $nsc notification-clear-history
 
 
 # === Deeper Focus ===
@@ -213,7 +218,7 @@ bindsym $moS+v move scratchpad
 # === Task Switcher ===
 
 # Hold Super + Tab to browse; release Super to activate
-bindsym $mod+Tab exec --no-startup-id $nsc window-switcher hold
+bindsym $mod+Tab exec --no-startup-id $nsc window-switcher hold current
 
 # Reverse // reverse is not needed?
 bindsym $moS+Tab exec --no-startup-id $nsc window-switcher hold
@@ -267,16 +272,16 @@ bindsym $mod+Page_Up   focus output up
 bindsym $mod+Page_Down focus output down
 
 # Move workspace between outputs
-bindsym $moS+Page_Up   move workspace to output up
-bindsym $moS+Page_Down move workspace to output down
+bindsym $moS+Page_Up   move container to output up
+bindsym $moS+Page_Down move container to output down
 
 # Focus left / right output
 bindsym $mod+Home focus output left
 bindsym $mod+End  focus output right
 
 # Move workspace between outputs
-bindsym $moS+Home move workspace to output left
-bindsym $moS+End  move workspace to output right
+bindsym $moS+Home move container to output left
+bindsym $moS+End  move container to output right
 
 
 # ==============================================================================
