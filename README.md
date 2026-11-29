@@ -2,9 +2,11 @@
 
 To setup my personal workshop/environment for coding and writing.
 
-- LMDE
+- solus
 - swayWM
-- ghostty
+- noctalia
 - elvish
+- ghostty
 - neovim
 - firefox
+- mpv
