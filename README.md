@@ -2,11 +2,14 @@
 
 To setup my personal workshop/environment for coding and writing.
 
-- solus
+- Linux
+- tumbleweed
+- btrfs
+- snapper
 - swayWM
 - noctalia
 - elvish
 - ghostty
-- neovim
+- neomacs
 - firefox
 - mpv
