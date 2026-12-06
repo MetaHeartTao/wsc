@@ -147,8 +147,14 @@ set edit:before-readline = [$@edit:before-readline {
         set -psub-files = []
     }
 }]
-
 # 使用示例：
 # 1. 通用命令输出对比：diff (sort file1.txt | psub) (sort file2.txt | psub)
 # 2. 对比远程 JSON 接口：diff (curl -s https://example.com | jq . | psub) (curl -s https://example.com | jq . | psub)
 # 3. 带后缀名使用：some-tool (generate-data | psub &suffix=.json)
+
+fn rec {|@args|
+    var timestamp = (date +%Y%m%d_%H%M%S)
+    var filename = "output_"$timestamp".mp4"
+    echo "开始录制到: "$filename" (按 Ctrl+C 停止)"
+    wf-recorder -a -f $filename $@args
+}
