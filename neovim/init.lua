@@ -2,7 +2,7 @@
 --
 -- 设计原则：默认键优先，少量例外有明确理由
 --   · Q/gQ、- 等兼容键只为 0.12 模拟 0.13 行为；保存、折行等少数人体工学键另行说明
---   · 工作流键主要放在 <Leader>（空格）下，按功能分组：b c d e f g m n o p q r s t
+--   · 工作流键主要放在 <Leader>（空格）下，按功能分组：b c d e f g m o p q r s t
 --   · 只在某种文件里有用的键（Tex / Python / Go）只在该文件类型的缓冲区里生效
 --
 -- ╔══════════════════════════════ PLUGINS ══════════════════════════════════
@@ -59,7 +59,7 @@ end
 local USER = {
   author       = nil,                        -- :FileHeader 作者；nil = 自动读取 git config user.name
   mirror       = vim.env.NVIM_PACK_MIRROR,   -- GitHub 镜像，例 "https://ghfast.top/"；nil = 直连
-  colorscheme  = "retrobox",                 -- 内置备选: default / habamax / unokai
+  colorscheme  = "wildcharm",                 -- 内置备选: default/retrobox/habamax/unokai
   background   = "dark",                     -- "dark" / "light"（F10 临时切换）
   font         = "Hack,Consolas",            -- [Win] GUI（Neovide）字体，逗号后为回退字体
   font_size    = 14,
@@ -488,7 +488,7 @@ use("mini.notify", function(m)
   m.setup()
   vim.notify = m.make_notify()
   map("n", "<leader>nh", function() m.show_history() end, { desc = "Notify history" })
-  map("n", "<leader>nd", function() m.clear() end, { desc = "Dismiss notifications" })
+  map("n", "<leader>nd", function() m.clear() end,        { desc = "Dismiss notifications" })
   map("n", "<leader>ns", function() m.show_history() end, { desc = "Show notification history" })
 end)
 
