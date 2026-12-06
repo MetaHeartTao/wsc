@@ -7,11 +7,9 @@ alpha-blending = native
 freetype-load-flags = hinting, force-autohint
 
 # 配色与纯黑背景
-theme = Breeze
 background = #0f0f0f
 
 # 空间与标签栏布局
-window-decoration = false
 gtk-tabs-location = bottom
 
 # history
