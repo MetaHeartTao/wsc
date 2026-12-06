@@ -4,9 +4,10 @@
 # Q:锁屏、W:外壳、D:深层、F:悬浮 4
 # A:安排、S:切分、E:编辑、T:标记 4
 # Z:最大、X:执行、C:关闭、V:最小 4
-# 空格、回车、退格、Esc专用于浏览器、终端、文件、PDF。4
+# 空格、回车、退格、Esc专用于浏览器、终端、文件、PDF 4
 # 上下左右按方向聚焦、1234管工作区、PageUp/Dn/Home/End管屏幕。12
 # `[shell] polkit_agent = true` > ~/.config/noctalia/config.toml
+
 
 # ==============================================================================
 #   VARIABLES
@@ -23,8 +24,8 @@ set $tag TAG
 
 set $spacer_launcher   firefox
 set $returner_launcher ghostty
-set $remover_launcher  nemo
-set $escaper_launcher  evince
+set $remover_launcher  thunar
+set $escaper_launcher  neomacs
 
 # app_id matching
 set $spacer_focuser    (?i)$spacer_launcher
@@ -81,6 +82,10 @@ exec --no-startup-id fcitx5 -d --replace
 
 # Noctalia desktop shell
 exec --no-startup-id noctalia
+
+# shell:startup
+exec --no-startup-id $returner_launcher
+# exec --no-startup-id $spacer_launcher
 
 
 # ==============================================================================
