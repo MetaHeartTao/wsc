@@ -1,9 +1,5 @@
-# setup-workshop
-
-To setup my personal workshop/environment for coding and writing.
-
-- Linux
-- tumbleweed
+# workshop-config
+- os-tumbleweed
 - btrfs
 - snapper
 - swayWM
@@ -12,4 +8,3 @@ To setup my personal workshop/environment for coding and writing.
 - ghostty
 - neomacs
 - firefox
-- mpv
